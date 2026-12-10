@@ -1,5 +1,5 @@
 ---
-title: 2. Negyedéves Exceles ZH Felkészítő
+title: Második negyedéves Exceles ZH Felkészítő
 course: Statisztika I.
 tags:
   - statisztika
