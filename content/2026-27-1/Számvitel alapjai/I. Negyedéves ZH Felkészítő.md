@@ -1,5 +1,5 @@
 ---
-title: Negyedéves ZH Felkészítő
+title: I. Negyedéves ZH Felkészítő
 course: Számvitel alapjai
 tags:
   - számvitel
