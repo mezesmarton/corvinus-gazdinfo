@@ -228,7 +228,7 @@ Minden befektetést két szám ír le: **várható hozam ($E(r)$)** és **kocká
 ### Elméleti alapok
 
 > [!definition] Béta ($\beta$) és CAPM
-> - **Béta ($\beta$):** Egy eszköz piaci (szisztematikus) kockázatát méri — megmutatja, hogy a piac $1\%$-os elmozdulására várhatóan hány százalékkal reagál a részvény.
+> - **Béta ($\beta$):** Egy eszköz piaci (szisztematikus) kockázatát méri — megmutatja, hogy a piac $1\%$-pontos elmozdulására várhatóan hány százalékponttal reagál a részvény.
 >   $$\beta_i = \frac{COV_{i,M}}{\sigma_M^2} = \rho_{i,M} \cdot \frac{\sigma_i}{\sigma_M}, \qquad \beta_p = w_1 \beta_1 + w_2 \beta_2$$
 > - **CAPM képlet:**
 >   $$E(r_i) = r_f + \beta_i \cdot \underbrace{(E(r_M) - r_f)}_{MRP}$$
