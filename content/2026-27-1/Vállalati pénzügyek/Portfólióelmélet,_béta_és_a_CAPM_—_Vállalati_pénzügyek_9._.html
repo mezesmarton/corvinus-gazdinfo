@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Portfólióelmélet, béta és a CAPM — Vállalati pénzügyek 9. hét</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic */
+      --positive: #1b8a6b;
+      --warning: #b43c0b;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Figure effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --outline-border: 1px solid var(--outline);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    .reading-col {
+      max-width: 64ch;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: calc(var(--body-size) * 1.1);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 60ch;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) 0 var(--space-lg);
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Table of contents strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      margin: var(--space-md) 0 var(--space-2xl);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: var(--space-xs) 0;
+    }
+    .toc-link:hover {
+      color: var(--on-surface);
+    }
+
+    section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--ink-rule-heavy);
+    }
+    section:first-of-type {
+      margin-top: var(--space-xl);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 32ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 64ch;
+    }
+
+    /* Color-keyed prose highlights (only for plotted series) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+
+    /* Mathematical notation block */
+    .formula-band {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .formula-item {
+      padding-right: var(--space-md);
+    }
+    .formula-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .formula-expr {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .formula-note {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Figure container */
+    .figure-block {
+      margin: var(--space-lg) 0 var(--space-xl);
+    }
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm) var(--space-lg);
+      margin-bottom: var(--space-sm);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      min-height: 310px;
+      margin: var(--space-sm) 0;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .axis-tick {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-positive {
+      stroke: var(--data-3);
+      stroke-width: 2.5px;
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-story-end {
+      fill: var(--data-1);
+    }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-positive {
+      fill: var(--positive);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-context {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+    .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Controls panel (--surface-container-low only for genuine tool/control asides) */
+    .control-panel {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md) var(--space-lg);
+      align-items: end;
+    }
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .control-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--outline-border);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Buttons & Chips */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--outline-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn-tab {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-tab:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Ink-ruled stat blocks */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .stat-delta.compare { color: var(--secondary); }
+    .stat-delta.positive { color: var(--positive); }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.compare > span { background: var(--data-2); }
+    .stat-bar.positive > span { background: var(--data-3); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+    thead th.num, tbody td.num {
+      text-align: right;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    tbody td.num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.875rem;
+    }
+    tbody tr.selectable-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    tbody tr.selectable-row:hover {
+      background: var(--surface-container-high);
+    }
+    tbody tr.selectable-row.is-active {
+      background: var(--primary-container);
+      font-weight: 500;
+    }
+
+    /* Two-column asymmetric layout for split figures */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .aside-note {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      padding: var(--space-md);
+    }
+    .aside-note p {
+      font-size: 0.95rem;
+      margin-bottom: var(--space-sm);
+    }
+    .aside-note p:last-child { margin-bottom: 0; }
+
+    /* Variance stacked bar */
+    .decomp-bar-track {
+      display: flex;
+      width: 100%;
+      height: 18px;
+      background: var(--surface-container-high);
+      margin: var(--space-sm) 0;
+    }
+    .decomp-seg-market {
+      background: var(--data-2);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .decomp-seg-unique {
+      background: var(--data-1);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Step-by-step derivation list */
+    .derivation-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      border-top: var(--hairline);
+    }
+    .derivation-list li {
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      display: grid;
+      grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+    .step-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .step-val {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Collapsible details */
+    details {
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+    }
+    summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      list-style-position: inside;
+    }
+    details[open] summary {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Interactive Self-Check Quiz */
+    .quiz-item {
+      border-top: var(--ink-rule);
+      padding: var(--space-md) 0 var(--space-lg);
+    }
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08rem;
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 64ch;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--outline-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .quiz-opt.is-correct {
+      background: color-mix(in srgb, var(--data-3) 12%, var(--background));
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.is-wrong {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      font-size: 0.95rem;
+      max-width: 64ch;
+    }
+    .quiz-feedback.ok { border-left-color: var(--positive); }
+    .quiz-feedback.err { border-left-color: var(--error); }
+
+    /* Container query adaptation for lab panels */
+    .lab-wrap { container-type: inline-size; }
+    @container (max-width: 620px) {
+      .split-grid { grid-template-columns: 1fr; }
+      .derivation-list li { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+
+    /* Footer */
+    footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--ink-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+      .split-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+      .derivation-list li { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <p class="kicker">Vállalati pénzügyek — 9. hét</p>
+      <h1>Portfólióelmélet, béta és a CAPM</h1>
+      <p class="deck">Hogyan szűnik meg a diverzifikációval az egyedi kockázat, miért egyetlen mérőszám — a béta — árazza a részvényeket egyensúlyban, és hogyan vizsgáljuk a portfóliók hatékonyságát kovariancia-mátrixból?</p>
+      <div class="meta-strip">
+        <span>Forrás: 9. előadás (Dr. Keresztúri Lilla) és 9. szemináriumi feladatok</span>
+        <span>Alapmű: Brealey–Myers–Allen–Edmans 8.1–8.3. fejezet</span>
+      </div>
+      <nav class="toc-nav" aria-label="Fejezetek">
+        <a class="toc-link" href="#sec-diverzifikacio">1. Diverzifikáció és CML</a>
+        <a class="toc-link" href="#sec-beta">2. A béta két arca</a>
+        <a class="toc-link" href="#sec-sml">3. SML és árazási egyensúly</a>
+        <a class="toc-link" href="#sec-valosag">4. Empirikus valóság és Buffett</a>
+        <a class="toc-link" href="#sec-labor">5. Szemináriumi mátrixlabor és kvíz</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- SECTION 1 -->
+      <section id="sec-diverzifikacio">
+        <p class="kicker">01 — Kockázatmegosztás és hatékony határ</p>
+        <h2>Már a véletlenszerű diverzifikáció is eltünteti a specifikus kockázat zömét</h2>
+        <div class="reading-col">
+          <p>Egyetlen részvény megvásárlásakor a befektető kétféle bizonytalanságot vállal egyszerre. A vállalatspecifikus eseményekből eredő egyedi kockázat idővel kiszűrhető, ha több független vagy nem tökéletesen együtt mozgó papírt teszünk egy kosárba. Ezzel szemben az egész gazdaságot érintő <span class="hl-2">piaci kockázat</span> diverzifikációval sem tüntethető el.</p>
+          <p>Ahogy növeljük a portfólióban tartott részvények számát, a <span class="hl-1">teljes portfólió-szórás</span> meredeken zuhan, majd egyre lassabban közelít a piac szisztematikus padlójához. Ha ráadásul létezik kockázatmentes kamatláb (r<sub>f</sub>), amelyen betétet helyezhetünk el vagy hitelt vehetünk fel, az érintési portfóliót (T) és r<sub>f</sub>-et összekötő tőkepiaci egyenes (CML) mentén a kockázatos eszközök hatékony határán kívüli hozam–kockázat kombinációk is elérhetővé válnak.</p>
+        </div>
+
+        <div class="formula-band">
+          <div class="formula-item">
+            <div class="formula-label">Varianciafelbontás</div>
+            <div class="formula-expr">σ<sub>i</sub><sup>2</sup> = σ<sub>piaci,i</sub><sup>2</sup> + σ<sub>egyedi,i</sub><sup>2</sup> = (β<sub>i</sub> · σ<sub>M</sub>)<sup>2</sup> + σ<sub>egyedi,i</sub><sup>2</sup></div>
+            <div class="formula-note">A teljes kockázat két összetevőre bomlik; a piac csak az elsőért fizet prémiumot.</div>
+          </div>
+          <div class="formula-item">
+            <div class="formula-label">Tőkepiaci egyenes (CML)</div>
+            <div class="formula-expr">r<sub>p</sub> = r<sub>f</sub> + [(r<sub>M</sub> − r<sub>f</sub>) / σ<sub>M</sub>] · σ<sub>p</sub></div>
+            <div class="formula-note">Minden racionális befektető a kockázatmentes eszköz és a piaci portfólió kombinációját tartja.</div>
+          </div>
+        </div>
+
+        <div class="figure-block">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Portfólió-szórás a részvények számának függvényében (7.12. ábra nyomán)</h3>
+              <p class="chart-sub">Egyenlő súlyozású véletlen részvényportfólió szórása (%) · N = 1–50 részvény</p>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="control-grid">
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-n-stocks">Részvények száma a portfólióban (N)</label>
+                  <span class="control-readout" id="readout-n-stocks">12 db</span>
+                </div>
+                <input type="range" id="slider-n-stocks" min="1" max="50" step="1" value="12" oninput="updateDivFromN(this.value)">
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-sigma-m">Piaci portfólió szórása (σ<sub>M</sub>)</label>
+                  <span class="control-readout" id="readout-sigma-m">20,0%</span>
+                </div>
+                <input type="range" id="slider-sigma-m" min="10" max="30" step="1" value="20" oninput="updateDivFromSigmaM(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap" style="min-height: 320px;">
+            <svg id="svg-div" class="chart-svg" viewBox="0 0 760 320" role="img" aria-label="Diverzifikációs görbe"></svg>
+          </div>
+          <p class="source-line">Forrás: Brealey–Myers–Allen–Edmans 7.12. és 8.2. ábra modellje alapján (átlagos egyedi össz-szórás = 40%).</p>
+
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-label">Teljes szórás (σ<sub>p</sub>)</div>
+              <div class="figure-value" id="stat-div-total">22,4%</div>
+              <div class="stat-delta" id="stat-div-excess">+2,4%-pont egyedi többlet</div>
+              <div class="stat-bar"><span id="bar-div-total" style="width: 56%;"></span></div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Piaci kockázati padló (σ<sub>M</sub>)</div>
+              <div class="figure-value" id="stat-div-market">20,0%</div>
+              <div class="stat-delta compare">Nem diverzifikálható rész</div>
+              <div class="stat-bar compare"><span id="bar-div-market" style="width: 80%;"></span></div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Piaci variancia aránya</div>
+              <div class="figure-value" id="stat-div-share">80,0%</div>
+              <div class="stat-delta positive" id="stat-div-unique-share">20,0% maradó egyedi variancia</div>
+              <div class="stat-bar positive"><span id="bar-div-share" style="width: 80%;"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="sec-beta">
+        <p class="kicker">02 — Szisztematikus érzékenység</p>
+        <h2>A béta méri, mennyivel mozdul meg egy részvény a piaccal együtt</h2>
+        <div class="reading-col">
+          <p>Ha minden befektető jól diverzifikált piaci portfóliót tart, az egyes eszközök saját egyedi kockázata kioltja egymást. Innentől az egyetlen releváns kérdés az, hogy egy adott részvény mennyivel növeli a piaci portfólió kockázatát. Ezt az érzékenységet méri a béta (β<sub>i</sub>): ha a piaci portfólió hozama 1 százalékponttal meghaladja a várható értéket, a részvény hozama átlagosan β<sub>i</sub> százalékponttal reagál.</p>
+          <p>Az előadás két szemszögből vezeti le ugyanazt a képletet. Egyrészt a varianciafelbontásból látható, hogy a részvény piaci szórása pontosan β<sub>i</sub>·σ<sub>M</sub>. Másrészt a béta a piaci hozam és a részvény hozama közötti <span class="hl-1">lineáris regressziós egyenes</span> meredeksége — például az Amazon esetében β = 1,55, szemben a <span class="hl-2">piaci portfólió β = 1,00</span> viszonyítási értékével.</p>
+        </div>
+
+        <div class="formula-band">
+          <div class="formula-item">
+            <div class="formula-label">Béta definíciója</div>
+            <div class="formula-expr">β<sub>i</sub> = COV<sub>i,M</sub> / σ<sub>M</sub><sup>2</sup> = ρ<sub>i,M</sub> · (σ<sub>i</sub> / σ<sub>M</sub>)</div>
+            <div class="formula-note">A piac bétája definíció szerint 1, a kockázatmentes befektetésé 0.</div>
+          </div>
+          <div class="formula-item">
+            <div class="formula-label">Portfólió bétája</div>
+            <div class="formula-expr">β<sub>P</sub> = Σ w<sub>i</sub> · β<sub>i</sub></div>
+            <div class="formula-note">Jól diverzifikált portfóliónál a teljes szórás közelítőleg β<sub>P</sub> · σ<sub>M</sub>.</div>
+          </div>
+        </div>
+
+        <div class="figure-block lab-wrap">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Vállalati béták, regressziós meredekség és várható hozamok (8.1. és 8.4. táblázat)</h3>
+              <p class="chart-sub">2020. decemberi becslések · Válasszon vállalatot a regressziós érzékenység és a CAPM-hozam megtekintéséhez</p>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="control-grid">
+              <div class="control-field">
+                <label for="select-company">Vállalat kiválasztása (8.1. táblázat)</label>
+                <select id="select-company" onchange="selectCompanyByIndex(this.value)"></select>
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-t84-rf">Kockázatmentes hozam (r<sub>f</sub>)</label>
+                  <span class="control-readout" id="readout-t84-rf">2,0%</span>
+                </div>
+                <input type="range" id="slider-t84-rf" min="0" max="8" step="0.5" value="2" oninput="updateTable84Params()">
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-t84-mrp">Piaci kockázati prémium (MRP)</label>
+                  <span class="control-readout" id="readout-t84-mrp">7,0%</span>
+                </div>
+                <input type="range" id="slider-t84-mrp" min="2" max="12" step="0.5" value="7" oninput="updateTable84Params()">
+              </div>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <div class="chart-canvas-wrap" style="min-height: 310px;">
+                <svg id="svg-beta-reg" class="chart-svg" viewBox="0 0 540 310" role="img" aria-label="Béta regressziós érzékenység"></svg>
+              </div>
+              <p class="source-line">Forrás: Brealey–Myers–Allen–Edmans 8.1. és 8.4. táblázat (2020. decemberi béták, alapértelmezett r<sub>f</sub> = 2%, MRP = 7%).</p>
+            </div>
+
+            <div class="aside-note">
+              <p class="kicker" id="company-cat-tag">Ciklikus / „luxus” vállalat (β &gt; 1)</p>
+              <h3 id="company-name-title" style="margin-top: 0;">Amazon (β = 1,55)</h3>
+              <p id="company-intuition">A piacnál erősebben kilengő papír: fellendüléskor a fogyasztók többet vásárolnak, visszaeséskor erősebben visszafogják a kiadásaikat.</p>
+              <div class="stat-row" style="margin-top: var(--space-md);">
+                <div class="stat">
+                  <div class="stat-label">CAPM várható hozam</div>
+                  <div class="figure-value" id="company-capm-ret">12,9%</div>
+                  <div class="stat-delta" id="company-capm-formula">2,0% + 1,55 × 7,0%</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Piaci szórás (ha σ<sub>M</sub> = 20%)</div>
+                  <div class="figure-value" id="company-mkt-sd">31,0%</div>
+                  <div class="stat-delta compare">β<sub>i</sub> × 20% (8.2. ábra logika)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Részvény</th>
+                  <th>Kategória</th>
+                  <th class="num">Béta (β)</th>
+                  <th class="num">Várható hozam (%)</th>
+                  <th class="num">Piaci szórás (σ<sub>M</sub>=20%)</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-companies"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="sec-sml">
+        <p class="kicker">03 — Értékpapírpiaci-egyenes és arbitrázs</p>
+        <h2>Egyensúlyban minden részvénynek az SML-en kell elhelyezkednie</h2>
+        <div class="reading-col">
+          <p>A Capital Asset Pricing Model (CAPM) kimondja, hogy bármely befektetés egyensúlyi várható hozama a kockázatmentes kamatlábból és a béta által súlyozott piaci kockázati prémiumból áll össze. Az <span class="hl-2">értékpapírpiaci-egyenes (SML)</span> ezt a lineáris kapcsolatot ábrázolja a béta függvényében.</p>
+          <p>Ha egy <span class="hl-1">vizsgált eszköz (X)</span> az SML felett helyezkedik el, a piac több hozamot kínál érte, mint amennyit a bétája indokolna — vagyis <strong>alulértékelt</strong>. A befektetők megvásárolják, amitől az árfolyama emelkedik, a várható hozama pedig lecsökken egészen az egyensúlyi egyenesig. Ha az SML alatt van (<strong>túlértékelt</strong>), nem veszik meg vagy eladják: az árfolyam esik, a hozam pedig visszanő az SML-re.</p>
+        </div>
+
+        <div class="formula-band">
+          <div class="formula-item">
+            <div class="formula-label">CAPM egyenlete</div>
+            <div class="formula-expr">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub> · [E(r<sub>M</sub>) − r<sub>f</sub>] = r<sub>f</sub> + β<sub>i</sub> · MRP</div>
+            <div class="formula-note">A piaci kockázati prémium (MRP) minden eszközre azonos; csak a béta változik.</div>
+          </div>
+          <div class="formula-item">
+            <div class="formula-label">Replikációs stratégia (8.4. ábra)</div>
+            <div class="formula-expr">w<sub>M</sub> = β<sub>X</sub>, &nbsp; w<sub>f</sub> = 1 − β<sub>X</sub></div>
+            <div class="formula-note">Kölcsönnyújtással (β &lt; 1) vagy hitelfelvétellel (β &gt; 1) a piaci portfólióból előállítható azonos béta.</div>
+          </div>
+        </div>
+
+        <div class="figure-block">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Interaktív SML-vizsgáló és félreárazási szimulátor (8.3–8.4. ábra)</h3>
+              <p class="chart-sub">Várható hozam (%) a béta függvényében · Tesztelje az előadás és a szeminárium konkrét eseteit</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-tab" id="preset-sml-exam" aria-pressed="true" onclick="applySmlPreset('exam')">Vizsgafeladat („A” papír)</button>
+              <button type="button" class="btn-tab" id="preset-sml-over" aria-pressed="false" onclick="applySmlPreset('over')">SML alatti túlértékelt</button>
+              <button type="button" class="btn-tab" id="preset-sml-gordon" aria-pressed="false" onclick="applySmlPreset('gordon')">Szeminárium: Gordon-modell (Q)</button>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="control-grid">
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-sml-rf">Kockázatmentes hozam (r<sub>f</sub>)</label>
+                  <span class="control-readout" id="readout-sml-rf">5,0%</span>
+                </div>
+                <input type="range" id="slider-sml-rf" min="1" max="8" step="0.5" value="5" oninput="updateSmlChart()">
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-sml-mrp">Piaci prémium (MRP)</label>
+                  <span class="control-readout" id="readout-sml-mrp">4,0%</span>
+                </div>
+                <input type="range" id="slider-sml-mrp" min="2" max="12" step="0.5" value="4" oninput="updateSmlChart()">
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-sml-beta">Eszköz bétája (β<sub>X</sub>)</label>
+                  <span class="control-readout" id="readout-sml-beta">1,30</span>
+                </div>
+                <input type="range" id="slider-sml-beta" min="0.2" max="2.2" step="0.05" value="1.30" oninput="updateSmlChart()">
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-sml-obs">Piaci árból számított hozam (r<sub>X</sub>)</label>
+                  <span class="control-readout" id="readout-sml-obs">14,0%</span>
+                </div>
+                <input type="range" id="slider-sml-obs" min="2" max="25" step="0.2" value="14.0" oninput="updateSmlChart()">
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap" style="min-height: 320px;">
+            <svg id="svg-sml" class="chart-svg" viewBox="0 0 760 320" role="img" aria-label="Értékpapírpiaci-egyenes (SML) diagram"></svg>
+          </div>
+          <p class="source-line">Forrás: 9. előadás 8.3–8.4. ábra, vizsgapélda (44. dia) és 9. szemináriumi jegyzetek.</p>
+
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-label">CAPM egyensúlyi hozam</div>
+              <div class="figure-value" id="sml-capm-val">10,20%</div>
+              <div class="stat-delta compare" id="sml-capm-eq">5,0% + 1,30 × 4,0%</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Hozameltérés (α)</div>
+              <div class="figure-value" id="sml-alpha-val">+3,80%</div>
+              <div class="stat-delta" id="sml-status-text">Alulértékelt (az SML felett van)</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Befektetői lépés és hatás</div>
+              <div class="figure-value" id="sml-action-val">Vétel</div>
+              <div class="stat-delta" id="sml-action-desc">Árfolyam nő → hozam csökken az SML-re</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Piaci replikáció (azonos β)</div>
+              <div class="figure-value" id="sml-rep-val">130% Piac</div>
+              <div class="stat-delta compare" id="sml-rep-desc">−30% hitelfelvétel r<sub>f</sub>-en</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="sec-valosag">
+        <p class="kicker">04 — Empirikus tesztek és gyakorlat</p>
+        <h2>1966 óta az alacsony bétájú részvények megverték az elméleti jóslatot</h2>
+        <div class="reading-col">
+          <p>A valóságban a CAPM több szigorú feltételezése sérül: a befektetők nem tudnak kockázatmentes kamaton korlátlanul hitelt felvenni. Akik mégis magas hozamra vágynak és nem tudnak tőkeáttételt alkalmazni, kénytelenek magas bétájú részvényeket venni. Ez a kereslet felveri a magas bétájú papírok árfolyamát és leszorítja jövőbeli hozamukat.</p>
+          <p>Ennek következtében a <span class="hl-1">megfigyelt empirikus egyenes (1966–2020)</span> jóval laposabb, mint az <span class="hl-2">elméleti CAPM-előrejelzés</span>. Pontosan erre épít Warren Buffett stratégiája is: biztosítótársaságai (GEICO, National Indemnity) előre beszedett díjaiból rendkívül olcsón jut tőkéhez, így nem drága, magas bétájú részvényeket vesz, hanem biztonságos, alacsony bétájú cégeket tőkeáttétellel.</p>
+        </div>
+
+        <div class="figure-block">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Elméleti SML vs. empirikus átlaghozamok (8.5–8.6. ábra, Black 1993)</h3>
+              <p class="chart-sub">Éves átlagos többlethozam vs. portfólióbéta · Két történelmi korszak összehasonlítása</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-tab" id="regime-post1966" aria-pressed="true" onclick="setEmpiricalRegime('post1966')">1966–2020 (lapos SML)</button>
+              <button type="button" class="btn-tab" id="regime-pre1966" aria-pressed="false" onclick="setEmpiricalRegime('pre1966')">1931–1965 (meredekebb illeszkedés)</button>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap" style="min-height: 290px;">
+            <svg id="svg-empirical" class="chart-svg" viewBox="0 0 760 290" role="img" aria-label="Empirikus béta és átlagos hozam"></svg>
+          </div>
+          <p class="source-line">Forrás: F. Black (1993), Journal of Portfolio Management; frissítve: Adam Kolasinski (Brealey–Myers 8.5–8.6. ábra).</p>
+        </div>
+
+        <details>
+          <summary>A CAPM öt alaptételezése és a Book-to-Market tényező (8.7. ábra)</summary>
+          <p><strong>1.</strong> A befektetők kizárólag a várható hozam és a variancia alapján választanak. <strong>2.</strong> Homogén várakozások: minden szereplő azonos átlaghozamot, varianciát és kovarianciát becsül. <strong>3.</strong> Árelfogadó magatartás. <strong>4.</strong> Tökéletes tőkepiacok (nincs adó, tranzakciós költség, short-korlát, és a betét- meg hitelkamat megegyezik). <strong>5.</strong> Az eszközök kínálata adott.</p>
+          <p>A későbbi kutatások (Fama–French, 8.7. ábra) kimutatták, hogy a béta mellett más jellemzők — például a vállalat könyv szerinti és piaci értékének aránya (Book-to-Market, értékpapír-karakterisztika) — is szisztematikusan befolyásolják a hosszú távú hozamokat.</p>
+        </details>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="sec-labor">
+        <p class="kicker">05 — Szemináriumi és vizsgalabor</p>
+        <h2>Kovariancia-mátrixból béták, szórás és portfólió-hatékonyság lépésről lépésre</h2>
+        <div class="reading-col">
+          <p>A vizsgafeladatokban és a 9. szemináriumon minden számítás a kovariancia-variancia mátrixból indul, amelyet a részvények és a piaci index múltbeli hozamaiból számítanak ki. A főátlón az egyes eszközök varianciái (σ<sup>2</sup>) állnak — ezek négyzetgyöke adja a szórást —, míg a többi cellában a közös elmozdulást mérő kovarianciák.</p>
+          <p>Egy portfólió pontosan akkor <strong>hatékony</strong> (jól diverzifikált), ha nem marad benne egyedi kockázat, vagyis <span class="hl-1">egyedi varianciája nulla</span>, és teljes kockázata megegyezik a <span class="hl-2">piaci kockázattal</span> (σ<sub>P,teljes</sub> = β<sub>P</sub> · σ<sub>M</sub>).</p>
+        </div>
+
+        <div class="figure-block lab-wrap">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Interaktív szemináriumi és vizsga-kalkulátor</h3>
+              <p class="chart-sub">Válasszon kiinduló feladatot a forrásokból, és állítsa az első papír súlyát (w<sub>1</sub>)</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-tab" id="lab-preset-exam" aria-pressed="true" onclick="loadLabPreset('exam')">Vizsgafeladat (A–B)</button>
+              <button type="button" class="btn-tab" id="lab-preset-df" aria-pressed="false" onclick="loadLabPreset('df')">Szeminárium (D–F)</button>
+              <button type="button" class="btn-tab" id="lab-preset-ts" aria-pressed="false" onclick="loadLabPreset('ts')">Szeminárium (T–S)</button>
+              <button type="button" class="btn-tab" id="lab-preset-eff" aria-pressed="false" onclick="loadLabPreset('eff')">Hatékony (M–r<sub>f</sub>)</button>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="control-grid">
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-lab-w1" id="label-lab-w1">Első eszköz súlya (w<sub>A</sub>)</label>
+                  <span class="control-readout" id="readout-lab-w1">40% / 60%</span>
+                </div>
+                <input type="range" id="slider-lab-w1" min="0" max="100" step="5" value="40" oninput="syncLabW1FromSlider(this.value)">
+              </div>
+              <div class="control-field">
+                <label for="input-lab-w1">Pontos súly (%)</label>
+                <input type="number" id="input-lab-w1" min="0" max="100" step="1" value="40" oninput="syncLabW1FromNumber(this.value)">
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-lab-rf">Kockázatmentes hozam (r<sub>f</sub>)</label>
+                  <span class="control-readout" id="readout-lab-rf">5,0%</span>
+                </div>
+                <input type="range" id="slider-lab-rf" min="0" max="10" step="0.5" value="5" oninput="updateLabCalculations()">
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="slider-lab-mrp">Piaci prémium (MRP)</label>
+                  <span class="control-readout" id="readout-lab-mrp">4,0%</span>
+                </div>
+                <input type="range" id="slider-lab-mrp" min="2" max="12" step="0.5" value="4" oninput="updateLabCalculations()">
+              </div>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <h3 style="margin-top: 0;">Kovariancia-variancia mátrix</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead id="lab-matrix-head"></thead>
+                  <tbody id="lab-matrix-body"></tbody>
+                </table>
+              </div>
+
+              <h3>Varianciafelbontás (σ<sub>P,teljes</sub><sup>2</sup> = σ<sub>P,piaci</sub><sup>2</sup> + σ<sub>P,egyedi</sub><sup>2</sup>)</h3>
+              <div class="decomp-bar-track" aria-label="Portfólió varianciafelbontása">
+                <div class="decomp-seg-market" id="lab-bar-market" style="width: 85%;"></div>
+                <div class="decomp-seg-unique" id="lab-bar-unique" style="width: 15%;"></div>
+              </div>
+              <div class="meta-strip" style="border-top: none; padding-top: var(--space-xs);">
+                <span id="lab-decomp-mkt-lbl" style="color: var(--secondary);">Piaci variancia: 85,2%</span>
+                <span id="lab-decomp-uni-lbl" style="color: var(--tertiary);">Egyedi variancia: 14,8%</span>
+              </div>
+            </div>
+
+            <div class="aside-note">
+              <p class="kicker" id="lab-efficiency-kicker">Hatékonysági vizsgálat</p>
+              <h3 id="lab-efficiency-title" style="margin-top: 0;">Nem hatékony portfólió</h3>
+              <p id="lab-efficiency-desc">Mivel σ<sub>P,teljes</sub> (24,05%) nagyobb, mint a pusztán piaci kockázatból adódó σ<sub>P,piaci</sub> (22,20%), a portfólióban maradt diverzifikálható egyedi kockázat.</p>
+              <div class="stat-row">
+                <div class="stat">
+                  <div class="stat-label">Portfólió bétája (β<sub>P</sub>)</div>
+                  <div class="figure-value" id="lab-stat-beta">1,48</div>
+                  <div class="stat-delta compare" id="lab-stat-beta-note">1%-pont piac → +1,48%-pont</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Teljes szórás (σ<sub>P</sub>)</div>
+                  <div class="figure-value" id="lab-stat-sd">24,05%</div>
+                  <div class="stat-delta" id="lab-stat-uni-sd">Egyedi szórás: 9,24%</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">CAPM hozam (r<sub>P</sub>)</div>
+                  <div class="figure-value" id="lab-stat-ret">10,92%</div>
+                  <div class="stat-delta compare" id="lab-stat-ret-eq">5,0% + 1,48 × 4,0%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Lépésről lépésre levezetés</h3>
+          <ul class="derivation-list" id="lab-derivation-list"></ul>
+        </div>
+
+        <!-- SELF-CHECK QUIZ -->
+        <div class="figure-block" style="margin-top: var(--space-2xl);">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Szemináriumi villámkvíz — Ellenőrizze a fogalmakat</h3>
+              <p class="chart-sub" id="quiz-progress-text">0 / 4 kérdés megválaszolva · A válaszok mentésre kerülnek</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetQuiz(this)">Kvíz nullázása</button>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Források: Vállalati pénzügyek 9. előadás — CAPM (Dr. Keresztúri Lilla; Brealey–Myers–Allen–Edmans: Principles of Corporate Finance, 14. kiadás, 8.1–8.3. fejezet) és 9. szemináriumi feladatok kézzel írt megoldással.</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const COMPANIES = [
+      { name: `United States Steel`, beta: 2.98, cat: `Ciklikus / magas érzékenység (β > 1)`, note: `Acélipari és beruházás-érzékeny vállalat: gazdasági fellendülésben erősen túlteljesít, visszaesésben meredeken esik.` },
+      { name: `Southwest Airlines`, beta: 1.58, cat: `Ciklikus / utazási szektor (β > 1)`, note: `A légi közlekedés kereslete erősen függ a konjunktúrától és a vállalati, valamint lakossági jövedelemektől.` },
+      { name: `Amazon`, beta: 1.55, cat: `Növekedési / ciklikus (β > 1)`, note: `A piacnál erősebben kilengő papír: a piaci hozam 1%-pontos elmozdulására átlagosan 1,55%-ponttal reagál (8.1. ábra).` },
+      { name: `Wells Fargo`, beta: 1.14, cat: `Pénzügyi szektor (β ≈ 1,14)`, note: `Banki üzleti modellje közel együtt mozog a makrogazdasági ciklussal és a hitelezési kedvvel.` },
+      { name: `ExxonMobil`, beta: 1.14, cat: `Energiaszektor (β ≈ 1,14)`, note: `Az energiaárak és az ipari termelés révén enyhén a piaci átlag feletti érzékenységet mutat.` },
+      { name: `Johnson & Johnson`, beta: 0.75, cat: `Defenzív / egészségügy (0 < β < 1)`, note: `A gyógyszerek és egészségügyi termékek iránti kereslet válság idején is viszonylag stabil marad.` },
+      { name: `Tesla`, beta: 0.50, cat: `Alacsonyabb bétájú példa a 2020-as mintán (0 < β < 1)`, note: `Az előadás 2020 decemberi becslésében az egyedi technológiai tényezők domináltak a piaci együttmozgással szemben.` },
+      { name: `Coca-Cola`, beta: 0.46, cat: `Szükségleti fogyasztási cikk (0 < β < 1)`, note: `Klasszikus defenzív papír: a fogyasztók rosszabb gazdasági helyzetben sem mondanak le róla teljesen.` },
+      { name: `Consolidated Edison`, beta: 0.31, cat: `Közmű / áramszolgáltató (0 < β < 1)`, note: `A tankönyvi példa a szükségletet kielégítő cégre: fellendülésben is csak mérsékelten nő az áramfogyasztás.` },
+      { name: `Newmont`, beta: 0.16, cat: `Aranybányászat / menedékeszköz (β ≈ 0,16)`, note: `Közel független a részvénypiaci ciklustól; diverzifikációs szempontból különösen kis piaci kitettségű.` }
+    ];
+
+    const LAB_PRESETS = {
+      exam: {
+        nameA: `A részvény`,
+        nameB: `B részvény`,
+        shortA: `A`,
+        shortB: `B`,
+        varA: 0.17320,
+        varB: 0.07803,
+        covAB: 0.00420,
+        covAM: 0.02925,
+        covBM: 0.03600,
+        varM: 0.02250,
+        rf: 5.0,
+        mrp: 4.0,
+        w1: 40
+      },
+      df: {
+        nameA: `D részvény`,
+        nameB: `F részvény`,
+        shortA: `D`,
+        shortB: `F`,
+        varA: 0.06250,
+        varB: 0.03240,
+        covAB: 0.03150,
+        covAM: 0.05200,
+        covBM: 0.02400,
+        varM: 0.04000,
+        rf: 5.0,
+        mrp: 7.0,
+        w1: 45
+      },
+      ts: {
+        nameA: `T részvény`,
+        nameB: `S részvény`,
+        shortA: `T`,
+        shortB: `S`,
+        varA: 0.03240,
+        varB: 0.10240,
+        covAB: 0.04032,
+        covAM: 0.01728,
+        covBM: 0.03312,
+        varM: 0.01440,
+        rf: 4.0,
+        mrp: 10.0,
+        w1: 30
+      },
+      eff: {
+        nameA: `Piaci portfólió (M)`,
+        nameB: `Kockázatmentes (r_f)`,
+        shortA: `M`,
+        shortB: `rf`,
+        varA: 0.01000,
+        varB: 0.00000,
+        covAB: 0.00000,
+        covAM: 0.01000,
+        covBM: 0.00000,
+        varM: 0.01000,
+        rf: 2.0,
+        mrp: 6.0,
+        w1: 75
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `1. Igaz vagy hamis: „A piaci portfólió bétája nagyobb 1-nél, mert minden kockázatos eszközt tartalmaz.”`,
+        options: [
+          `Igaz — több kockázatos eszköz bétája összeadódik.`,
+          `Hamis — a piaci portfólió önmagához viszonyított bétája definíció szerint pontosan 1.`
+        ],
+        correct: 1,
+        explanation: `Hamis! A béta képletéből: β_M = COV(M,M) / Var(M) = Var(M) / Var(M) = 1. Minden más befektetést a piaci portfólióhoz viszonyítunk.`
+      },
+      {
+        id: `q2`,
+        question: `2. Mi történik, ha egy részvény várható hozama az SML (értékpapírpiaci-egyenes) ALATT helyezkedik el?`,
+        options: [
+          `Alulértékelt, ezért megveszik, az árfolyama nő, a hozama pedig csökken.`,
+          `Túlértékelt: kockázatához képest túl alacsony a hozama, ezért nem veszik meg / eladják, az árfolyama csökken, a hozama pedig nő az SML-ig.`
+        ],
+        correct: 1,
+        explanation: `Ha az SML alatt van, túlértékelt: a befektetők elkerülik vagy eladják, így az ára csökken, ami viszont megemeli az elérhető hozamát, míg vissza nem tér az egyensúlyi SML-re.`
+      },
+      {
+        id: `q3`,
+        question: `3. Egy Gordon-modell szerint árazott Q részvénynél P₀ = 2000 Ft, DIV₁ = 150 Ft, g = 6%, míg CAPM szerint r_Q = 12,9%. Milyen helyzetben van Q?`,
+        options: [
+          `Piaci hozama 13,5% > 12,9% CAPM → alulértékelt, érdemes megvenni.`,
+          `Piaci hozama 10,5% < 12,9% CAPM → túlértékelt, el kell adni.`
+        ],
+        correct: 0,
+        explanation: `A Gordon-formulából (2000 = 150 / (r_Q − 0,06)) r_Q = 13,5% adódik. Ez magasabb a CAPM által elvárt 12,9%-nál, tehát a részvény alulértékelt; vétel hatására az ára emelkedik, hozama pedig 12,9%-ra csökken.`
+      },
+      {
+        id: `q4`,
+        question: `4. Mikor tekinthető hatékonynak egy portfólió a szórás és a béta vizsgálata alapján?`,
+        options: [
+          `Ha β_P = 1,00 függetlenül a teljes szórásától.`,
+          `Ha az egyedi kockázata nulla (σ_egyedi = 0), vagyis σ_teljes = σ_piaci = β_P · σ_M.`
+        ],
+        correct: 1,
+        explanation: `Egy portfólió akkor hatékony, ha tökéletesen diverzifikált, azaz nem hordoz felesleges egyedi kockázatot: σ_teljes² = σ_piaci² = σ_M² · β_P².`
+      }
+    ];
+
+    const appState = {
+      divN: 12,
+      divSigmaM: 20,
+      companyIdx: 2,
+      t84Rf: 2,
+      t84Mrp: 7,
+      smlPreset: `exam`,
+      smlRf: 5,
+      smlMrp: 4,
+      smlBeta: 1.30,
+      smlObs: 14.0,
+      empiricalRegime: `post1966`,
+      labPreset: `exam`,
+      labW1: 40,
+      labRf: 5.0,
+      labMrp: 4.0,
+      quizAnswers: {}
+    };
+
+    function fmtHu(num, decimals) {
+      return Number(num).toFixed(decimals).replace(`.`, `,`);
+    }
+
+    function svgEl(tag, attrs, text) {
+      const ns = `http://www.w3.org/2000/svg`;
+      const el = document.createElementNS(ns, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function(k) {
+          el.setAttribute(k, attrs[k]);
+        });
+      }
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    /* ---------------- SECTION 1: DIVERSIFICATION ---------------- */
+    function updateDivFromN(val) {
+      appState.divN = Math.max(1, Math.min(50, parseInt(val, 10) || 1));
+      renderDiversification();
+      persistState();
+    }
+
+    function updateDivFromSigmaM(val) {
+      appState.divSigmaM = Math.max(10, Math.min(30, parseFloat(val) || 20));
+      renderDiversification();
+      persistState();
+    }
+
+    function renderDiversification() {
+      const N = appState.divN;
+      const sigmaM = appState.divSigmaM;
+      const rN = document.getElementById(`readout-n-stocks`);
+      const rM = document.getElementById(`readout-sigma-m`);
+      const sN = document.getElementById(`slider-n-stocks`);
+      const sM = document.getElementById(`slider-sigma-m`);
+      if (rN) rN.textContent = `${N} db`;
+      if (rM) rM.textContent = `${fmtHu(sigmaM, 1)}%`;
+      if (sN) sN.value = N;
+      if (sM) sM.value = sigmaM;
+
+      const avgTotalSd = 40;
+      const uniqueVar1 = Math.max(100, avgTotalSd * avgTotalSd - sigmaM * sigmaM);
+      function totalSdAt(n) {
+        return Math.sqrt(sigmaM * sigmaM + uniqueVar1 / n);
+      }
+
+      const curTotal = totalSdAt(N);
+      const curVar = curTotal * curTotal;
+      const mktVarShare = (sigmaM * sigmaM) / curVar * 100;
+      const uniVarShare = 100 - mktVarShare;
+      const excessSd = curTotal - sigmaM;
+
+      const elTot = document.getElementById(`stat-div-total`);
+      const elExc = document.getElementById(`stat-div-excess`);
+      const elMkt = document.getElementById(`stat-div-market`);
+      const elShr = document.getElementById(`stat-div-share`);
+      const elUShr = document.getElementById(`stat-div-unique-share`);
+      const bTot = document.getElementById(`bar-div-total`);
+      const bMkt = document.getElementById(`bar-div-market`);
+      const bShr = document.getElementById(`bar-div-share`);
+
+      if (elTot) elTot.textContent = `${fmtHu(curTotal, 1)}%`;
+      if (elExc) elExc.textContent = `+${fmtHu(excessSd, 1)}%-pont egyedi többlet`;
+      if (elMkt) elMkt.textContent = `${fmtHu(sigmaM, 1)}%`;
+      if (elShr) elShr.textContent = `${fmtHu(mktVarShare, 1)}%`;
+      if (elUShr) elUShr.textContent = `${fmtHu(uniVarShare, 1)}% maradó egyedi variancia`;
+      if (bTot) bTot.style.width = `${Math.min(100, curTotal / 45 * 100)}%`;
+      if (bMkt) bMkt.style.width = `${Math.min(100, sigmaM / 45 * 100)}%`;
+      if (bShr) bShr.style.width = `${mktVarShare}%`;
+
+      const svg = document.getElementById(`svg-div`);
+      if (!svg) return;
+      svg.innerHTML = ``;
+
+      const W = 760, H = 320;
+      const pad = { l: 54, r: 150, t: 22, b: 42 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      function xOf(n) { return pad.l + ((n - 1) / 49) * pw; }
+      function yOf(sd) { return pad.t + ph - (sd / 45) * ph; }
+
+      [10, 20, 30, 40].forEach(function(tick) {
+        const y = yOf(tick);
+        svg.appendChild(svgEl(`line`, { x1: pad.l, x2: pad.l + pw, y1: y, y2: y, class: `gridline` }));
+        svg.appendChild(svgEl(`text`, { x: pad.l - 10, y: y + 4, 'text-anchor': `end`, class: `axis-tick` }, `${tick}%`));
+      });
+      svg.appendChild(svgEl(`line`, { x1: pad.l, x2: pad.l + pw, y1: yOf(0), y2: yOf(0), class: `baseline` }));
+      svg.appendChild(svgEl(`text`, { x: pad.l - 10, y: yOf(0) + 4, 'text-anchor': `end`, class: `axis-tick` }, `0%`));
+
+      [1, 10, 20, 30, 40, 50].forEach(function(nTick) {
+        const x = xOf(nTick);
+        svg.appendChild(svgEl(`text`, { x: x, y: H - 14, 'text-anchor': `middle`, class: `axis-tick` }, `${nTick} db`));
+      });
+
+      /* Market floor line */
+      const yMkt = yOf(sigmaM);
+      svg.appendChild(svgEl(`line`, { x1: pad.l, x2: pad.l + pw, y1: yMkt, y2: yMkt, class: `series-compare`, 'stroke-dasharray': `5 4` }));
+      svg.appendChild(svgEl(`text`, { x: pad.l + pw + 10, y: yMkt + 4, class: `label-compare` }, `Piaci padló (${fmtHu(sigmaM, 0)}%)`));
+
+      /* Total risk curve */
+      let pathD = ``;
+      for (let i = 1; i <= 50; i += 1) {
+        const cmd = i === 1 ? `M` : `L`;
+        pathD += `${cmd}${xOf(i).toFixed(1)},${yOf(totalSdAt(i)).toFixed(1)} `;
+      }
+      svg.appendChild(svgEl(`path`, { d: pathD.trim(), class: `series-story` }));
+      svg.appendChild(svgEl(`text`, { x: pad.l + pw + 10, y: yOf(totalSdAt(50)) - 10, class: `label-story` }, `Teljes szórás`));
+
+      /* Interactive vertical highlight at N */
+      const cx = xOf(N);
+      const cy = yOf(curTotal);
+      svg.appendChild(svgEl(`line`, { x1: cx, x2: cx, y1: yMkt, y2: cy, stroke: `var(--tertiary)`, 'stroke-width': `2` }));
+      svg.appendChild(svgEl(`circle`, { cx: cx, cy: cy, r: `5.5`, class: `series-story-end` }));
+
+      const labelAnchor = N > 36 ? `end` : `start`;
+      const labelDx = N > 36 ? -10 : 10;
+      svg.appendChild(svgEl(`text`, { x: cx + labelDx, y: cy - 10, 'text-anchor': labelAnchor, class: `label-story` }, `N=${N}: ${fmtHu(curTotal, 1)}%`));
+      if (excessSd >= 1.2) {
+        svg.appendChild(svgEl(`text`, { x: cx + labelDx, y: (cy + yMkt) / 2 + 4, 'text-anchor': labelAnchor, class: `label-context` }, `Egyedi: +${fmtHu(excessSd, 1)}%p`));
+      }
+    }
+
+    /* ---------------- SECTION 2: BETA & TABLE 8.4 ---------------- */
+    function initCompanySelect() {
+      const sel = document.getElementById(`select-company`);
+      if (!sel) return;
+      sel.innerHTML = ``;
+      COMPANIES.forEach(function(c, idx) {
+        const opt = document.createElement(`option`);
+        opt.value = String(idx);
+        opt.textContent = `${c.name} (β = ${fmtHu(c.beta, 2)})`;
+        sel.appendChild(opt);
+      });
+      sel.value = String(appState.companyIdx);
+    }
+
+    function selectCompanyByIndex(idxStr) {
+      const idx = parseInt(idxStr, 10);
+      if (isNaN(idx) || idx < 0 || idx >= COMPANIES.length) return;
+      appState.companyIdx = idx;
+      renderBetaSection();
+      persistState();
+    }
+
+    function updateTable84Params() {
+      const rfEl = document.getElementById(`slider-t84-rf`);
+      const mrpEl = document.getElementById(`slider-t84-mrp`);
+      if (rfEl) appState.t84Rf = parseFloat(rfEl.value) || 0;
+      if (mrpEl) appState.t84Mrp = parseFloat(mrpEl.value) || 0;
+      renderBetaSection();
+      persistState();
+    }
+
+    function renderBetaSection() {
+      const rf = appState.t84Rf;
+      const mrp = appState.t84Mrp;
+      const idx = appState.companyIdx;
+      const comp = COMPANIES[idx] || COMPANIES[0];
+
+      const rRf = document.getElementById(`readout-t84-rf`);
+      const rMrp = document.getElementById(`readout-t84-mrp`);
+      const sRf = document.getElementById(`slider-t84-rf`);
+      const sMrp = document.getElementById(`slider-t84-mrp`);
+      const sel = document.getElementById(`select-company`);
+      if (rRf) rRf.textContent = `${fmtHu(rf, 1)}%`;
+      if (rMrp) rMrp.textContent = `${fmtHu(mrp, 1)}%`;
+      if (sRf) sRf.value = rf;
+      if (sMrp) sMrp.value = mrp;
+      if (sel) sel.value = String(idx);
+
+      const capmRet = rf + comp.beta * mrp;
+      const mktSd = comp.beta * 20;
+
+      const elCat = document.getElementById(`company-cat-tag`);
+      const elName = document.getElementById(`company-name-title`);
+      const elInt = document.getElementById(`company-intuition`);
+      const elRet = document.getElementById(`company-capm-ret`);
+      const elForm = document.getElementById(`company-capm-formula`);
+      const elSd = document.getElementById(`company-mkt-sd`);
+
+      if (elCat) elCat.textContent = comp.cat;
+      if (elName) elName.textContent = `${comp.name} (β = ${fmtHu(comp.beta, 2)})`;
+      if (elInt) elInt.textContent = comp.note;
+      if (elRet) elRet.textContent = `${fmtHu(capmRet, 1)}%`;
+      if (elForm) elForm.textContent = `${fmtHu(rf, 1)}% + ${fmtHu(comp.beta, 2)} × ${fmtHu(mrp, 1)}%`;
+      if (elSd) elSd.textContent = `${fmtHu(mktSd, 1)}%`;
+
+      /* Table 8.4 */
+      const tbody = document.getElementById(`tbody-companies`);
+      if (tbody) {
+        tbody.innerHTML = ``;
+        COMPANIES.forEach(function(c, i) {
+          const tr = document.createElement(`tr`);
+          tr.className = i === idx ? `selectable-row is-active` : `selectable-row`;
+          tr.setAttribute(`tabindex`, `0`);
+          tr.onclick = function() { selectCompanyByIndex(String(i)); };
+          tr.onkeydown = function(e) {
+            if (e.key === `Enter` || e.key === ` `) {
+              e.preventDefault();
+              selectCompanyByIndex(String(i));
+            }
+          };
+          const ret = rf + c.beta * mrp;
+          const sd = c.beta * 20;
+          tr.innerHTML = `<td>${c.name}</td><td style="color:var(--on-surface-variant);font-size:0.88rem;">${c.beta > 1 ? `β &gt; 1` : `0 &lt; β &lt; 1`}</td><td class="num">${fmtHu(c.beta, 2)}</td><td class="num">${fmtHu(ret, 1)}%</td><td class="num">${fmtHu(sd, 1)}%</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* Regression sensitivity SVG */
+      const svg = document.getElementById(`svg-beta-reg`);
+      if (!svg) return;
+      svg.innerHTML = ``;
+
+      const W = 540, H = 310;
+      const pad = { l: 50, r: 105, t: 22, b: 36 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      /* Market excess return x in [-15, 15], Stock excess return y in [-45, 45] */
+      function xOf(mx) { return pad.l + ((mx + 15) / 30) * pw; }
+      function yOf(sy) { return pad.t + ph - ((sy + 45) / 90) * ph; }
+
+      [-30, -15, 0, 15, 30].forEach(function(tick) {
+        const y = yOf(tick);
+        svg.appendChild(svgEl(`line`, { x1: pad.l, x2: pad.l + pw, y1: y, y2: y, class: tick === 0 ? `baseline` : `gridline` }));
+        svg.appendChild(svgEl(`text`, { x: pad.l - 8, y: y + 4, 'text-anchor': `end`, class: `axis-tick` }, `${tick > 0 ? `+` : ``}${tick}%`));
+      });
+
+      const xZero = xOf(0);
+      svg.appendChild(svgEl(`line`, { x1: xZero, x2: xZero, y1: pad.t, y2: pad.t + ph, class: `gridline` }));
+      [-10, 0, 10].forEach(function(mx) {
+        svg.appendChild(svgEl(`text`, { x: xOf(mx), y: H - 12, 'text-anchor': `middle`, class: `axis-tick` }, `Piac ${mx > 0 ? `+` : ``}${mx}%`));
+      });
+
+      /* Context lines for all other companies */
+      COMPANIES.forEach(function(c, i) {
+        if (i === idx) return;
+        const y1 = Math.max(-45, Math.min(45, c.beta * -15));
+        const y2 = Math.max(-45, Math.min(45, c.beta * 15));
+        const x1 = y1 / c.beta;
+        const x2 = y2 / c.beta;
+        svg.appendChild(svgEl(`line`, { x1: xOf(x1), x2: xOf(x2), y1: yOf(y1), y2: yOf(y2), class: `series-context` }));
+      });
+
+      /* Market beta = 1 line */
+      svg.appendChild(svgEl(`line`, { x1: xOf(-15), x2: xOf(15), y1: yOf(-15), y2: yOf(15), class: `series-compare`, 'stroke-dasharray': `5 4` }));
+      svg.appendChild(svgEl(`text`, { x: xOf(15) + 8, y: yOf(15) + 4, class: `label-compare` }, `Piac (β=1)`));
+
+      /* Selected company line */
+      const syMin = Math.max(-45, Math.min(45, comp.beta * -15));
+      const syMax = Math.max(-45, Math.min(45, comp.beta * 15));
+      const sxMin = syMin / comp.beta;
+      const sxMax = syMax / comp.beta;
+      svg.appendChild(svgEl(`line`, { x1: xOf(sxMin), x2: xOf(sxMax), y1: yOf(syMin), y2: yOf(syMax), class: `series-story` }));
+      svg.appendChild(svgEl(`circle`, { cx: xOf(sxMax), cy: yOf(syMax), r: `5`, class: `series-story-end` }));
+
+      const lblY = Math.max(pad.t + 14, Math.min(pad.t + ph - 8, yOf(syMax) + 4));
+      svg.appendChild(svgEl(`text`, { x: xOf(sxMax) + 8, y: lblY, class: `label-story` }, `${comp.name.split(` `)[0]} (${fmtHu(comp.beta, 2)})`));
+    }
+
+    /* ---------------- SECTION 3: SML EXPLORER ---------------- */
+    function applySmlPreset(key) {
+      appState.smlPreset = key;
+      if (key === `exam`) {
+        appState.smlRf = 5.0; appState.smlMrp = 4.0; appState.smlBeta = 1.30; appState.smlObs = 14.0;
+      } else if (key === `over`) {
+        appState.smlRf = 3.0; appState.smlMrp = 8.0; appState.smlBeta = 1.50; appState.smlObs = 11.0;
+      } else if (key === `gordon`) {
+        appState.smlRf = 3.0; appState.smlMrp = 11.0; appState.smlBeta = 0.90; appState.smlObs = 13.5;
+      }
+      const sRf = document.getElementById(`slider-sml-rf`);
+      const sMrp = document.getElementById(`slider-sml-mrp`);
+      const sBeta = document.getElementById(`slider-sml-beta`);
+      const sObs = document.getElementById(`slider-sml-obs`);
+      if (sRf) sRf.value = appState.smlRf;
+      if (sMrp) sMrp.value = appState.smlMrp;
+      if (sBeta) sBeta.value = appState.smlBeta;
+      if (sObs) sObs.value = appState.smlObs;
+
+      updateSmlPresetButtons(key);
+      renderSmlChart();
+      persistState();
+    }
+
+    function updateSmlPresetButtons(activeKey) {
+      const map = { exam: `preset-sml-exam`, over: `preset-sml-over`, gordon: `preset-sml-gordon` };
+      Object.keys(map).forEach(function(k) {
+        const btn = document.getElementById(map[k]);
+        if (btn) btn.setAttribute(`aria-pressed`, k === activeKey ? `true` : `false`);
+      });
+    }
+
+    function updateSmlChart() {
+      const sRf = document.getElementById(`slider-sml-rf`);
+      const sMrp = document.getElementById(`slider-sml-mrp`);
+      const sBeta = document.getElementById(`slider-sml-beta`);
+      const sObs = document.getElementById(`slider-sml-obs`);
+      if (sRf) appState.smlRf = parseFloat(sRf.value) || 0;
+      if (sMrp) appState.smlMrp = parseFloat(sMrp.value) || 0;
+      if (sBeta) appState.smlBeta = parseFloat(sBeta.value) || 0.2;
+      if (sObs) appState.smlObs = parseFloat(sObs.value) || 0;
+      renderSmlChart();
+      persistState();
+    }
+
+    function renderSmlChart() {
+      const rf = appState.smlRf;
+      const mrp = appState.smlMrp;
+      const beta = appState.smlBeta;
+      const obs = appState.smlObs;
+
+      const rRf = document.getElementById(`readout-sml-rf`);
+      const rMrp = document.getElementById(`readout-sml-mrp`);
+      const rBeta = document.getElementById(`readout-sml-beta`);
+      const rObs = document.getElementById(`readout-sml-obs`);
+      if (rRf) rRf.textContent = `${fmtHu(rf, 1)}%`;
+      if (rMrp) rMrp.textContent = `${fmtHu(mrp, 1)}%`;
+      if (rBeta) rBeta.textContent = fmtHu(beta, 2);
+      if (rObs) rObs.textContent = `${fmtHu(obs, 1)}%`;
+
+      const capm = rf + beta * mrp;
+      const alpha = obs - capm;
+
+      const elCapm = document.getElementById(`sml-capm-val`);
+      const elEq = document.getElementById(`sml-capm-eq`);
+      const elAlpha = document.getElementById(`sml-alpha-val`);
+      const elStatus = document.getElementById(`sml-status-text`);
+      const elAct = document.getElementById(`sml-action-val`);
+      const elActDesc = document.getElementById(`sml-action-desc`);
+      const elRep = document.getElementById(`sml-rep-val`);
+      const elRepDesc = document.getElementById(`sml-rep-desc`);
+
+      if (elCapm) elCapm.textContent = `${fmtHu(capm, 2)}%`;
+      if (elEq) elEq.textContent = `${fmtHu(rf, 1)}% + ${fmtHu(beta, 2)} × ${fmtHu(mrp, 1)}%`;
+      if (elAlpha) elAlpha.textContent = `${alpha >= 0 ? `+` : ``}${fmtHu(alpha, 2)}%`;
+
+      let statusLabel = `Egyensúlyban`;
+      if (alpha > 0.15) {
+        statusLabel = `Alulértékelt (SML felett)`;
+        if (elStatus) { elStatus.textContent = statusLabel; elStatus.className = `stat-delta positive`; }
+        if (elAct) elAct.textContent = `Vétel`;
+        if (elActDesc) elActDesc.textContent = `Kereslet nő → árfolyam emelkedik → hozam csökken az SML-re`;
+      } else if (alpha < -0.15) {
+        statusLabel = `Túlértékelt (SML alatt)`;
+        if (elStatus) { elStatus.textContent = statusLabel; elStatus.className = `stat-delta`; }
+        if (elAct) elAct.textContent = `Eladás / kerülés`;
+        if (elActDesc) elActDesc.textContent = `Kereslet esik → árfolyam csökken → hozam nő az SML-ig`;
+      } else {
+        if (elStatus) { elStatus.textContent = `Egyensúlyban (az SML-en)`; elStatus.className = `stat-delta compare`; }
+        if (elAct) elAct.textContent = `Tartás`;
+        if (elActDesc) elActDesc.textContent = `Nincs arbitrázslehetőség, a hozam arányos a bétával`;
+      }
+
+      const wM = Math.round(beta * 100);
+      const wF = 100 - wM;
+      if (elRep) elRep.textContent = `${wM}% Piac`;
+      if (elRepDesc) {
+        elRepDesc.textContent = wF >= 0
+          ? `+${wF}% hitelnyújtás (betét) r_f-en`
+          : `${wF}% hitelfelvétel r_f-en`;
+      }
+
+      /* Draw SVG */
+      const svg = document.getElementById(`svg-sml`);
+      if (!svg) return;
+      svg.innerHTML = ``;
+
+      const W = 760, H = 320;
+      const pad = { l: 54, r: 120, t: 22, b: 42 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      const maxY = Math.max(26, Math.ceil((rf + 2.4 * mrp) / 5) * 5, Math.ceil(obs / 5) * 5 + 2);
+      function xOf(b) { return pad.l + (b / 2.4) * pw; }
+      function yOf(r) { return pad.t + ph - (r / maxY) * ph; }
+
+      for (let yTick = 0; yTick <= maxY; yTick += 5) {
+        const y = yOf(yTick);
+        svg.appendChild(svgEl(`line`, { x1: pad.l, x2: pad.l + pw, y1: y, y2: y, class: yTick === 0 ? `baseline` : `gridline` }));
+        svg.appendChild(svgEl(`text`, { x: pad.l - 10, y: y + 4, 'text-anchor': `end`, class: `axis-tick` }, `${yTick}%`));
+      }
+      [0, 0.5, 1.0, 1.5, 2.0].forEach(function(bTick) {
+        const x = xOf(bTick);
+        svg.appendChild(svgEl(`text`, { x: x, y: H - 14, 'text-anchor': `middle`, class: `axis-tick` }, `β=${fmtHu(bTick, 1)}`));
+      });
+
+      /* SML line */
+      const y0 = yOf(rf);
+      const yEnd = yOf(rf + 2.4 * mrp);
+      svg.appendChild(svgEl(`line`, { x1: xOf(0), x2: xOf(2.4), y1: y0, y2: yEnd, class: `series-compare` }));
+      svg.appendChild(svgEl(`text`, { x: xOf(2.4) + 8, y: yEnd + 4, class: `label-compare` }, `SML egyensúly`));
+
+      /* Market point M (beta = 1) */
+      const xm = xOf(1);
+      const ym = yOf(rf + mrp);
+      svg.appendChild(svgEl(`circle`, { cx: xm, cy: ym, r: `4.5`, fill: `var(--data-2)` }));
+      svg.appendChild(svgEl(`text`, { x: xm, y: ym + 18, 'text-anchor': `middle`, class: `label-compare` }, `M (${fmtHu(rf + mrp, 1)}%)`));
+
+      /* Asset X vs CAPM projection */
+      const xx = xOf(beta);
+      const yx = yOf(obs);
+      const yCapm = yOf(capm);
+
+      svg.appendChild(svgEl(`line`, { x1: xx, x2: xx, y1: yCapm, y2: yx, stroke: `var(--tertiary)`, 'stroke-width': `2`, 'stroke-dasharray': `3 3` }));
+      svg.appendChild(svgEl(`circle`, { cx: xx, cy: yCapm, r: `4`, fill: `var(--background)`, stroke: `var(--data-2)`, 'stroke-width': `2` }));
+      svg.appendChild(svgEl(`circle`, { cx: xx, cy: yx, r: `6`, class: `series-story-end` }));
+
+      const xAnchor = beta > 1.75 ? `end` : `start`;
+      const xShift = beta > 1.75 ? -10 : 10;
+      svg.appendChild(svgEl(`text`, { x: xx + xShift, y: yx - 6, 'text-anchor': xAnchor, class: `label-story` }, `X (${fmtHu(obs, 1)}%) — ${statusLabel}`));
+      svg.appendChild(svgEl(`text`, { x: xx + xShift, y: yCapm + 14, 'text-anchor': xAnchor, class: `label-compare` }, `CAPM: ${fmtHu(capm, 1)}%`));
+    }
+
+    /* ---------------- SECTION 4: EMPIRICAL CAPM ---------------- */
+    function setEmpiricalRegime(regime) {
+      appState.empiricalRegime = regime;
+      const bPost = document.getElementById(`regime-post1966`);
+      const bPre = document.getElementById(`regime-pre1966`);
+      if (bPost) bPost.setAttribute(`aria-pressed`, regime === `post1966` ? `true` : `false`);
+      if (bPre) bPre.setAttribute(`aria-pressed`, regime === `pre1966` ? `true` : `false`);
+      renderEmpiricalChart();
+      persistState();
+    }
+
+    function renderEmpiricalChart() {
+      const svg = document.getElementById(`svg-empirical`);
+      if (!svg) return;
+      svg.innerHTML = ``;
+
+      const W = 760, H = 290;
+      const pad = { l: 54, r: 165, t: 22, b: 42 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      function xOf(b) { return pad.l + (b / 1.8) * pw; }
+      function yOf(r) { return pad.t + ph - (r / 18) * ph; }
+
+      [0, 4, 8, 12, 16].forEach(function(tick) {
+        const y = yOf(tick);
+        svg.appendChild(svgEl(`line`, { x1: pad.l, x2: pad.l + pw, y1: y, y2: y, class: tick === 0 ? `baseline` : `gridline` }));
+        svg.appendChild(svgEl(`text`, { x: pad.l - 10, y: y + 4, 'text-anchor': `end`, class: `axis-tick` }, `${tick}%`));
+      });
+      [0, 0.5, 1.0, 1.5].forEach(function(bTick) {
+        svg.appendChild(svgEl(`text`, { x: xOf(bTick), y: H - 14, 'text-anchor': `middle`, class: `axis-tick` }, `β=${fmtHu(bTick, 1)}`));
+      });
+
+      /* Theoretical SML (rf ~ 3.5%, mrp ~ 8.5%) */
+      const thStart = 3.5;
+      const thEnd = 3.5 + 1.8 * 7.5;
+      svg.appendChild(svgEl(`line`, { x1: xOf(0), x2: xOf(1.8), y1: yOf(thStart), y2: yOf(thEnd), class: `series-compare`, 'stroke-dasharray': `6 4` }));
+      svg.appendChild(svgEl(`text`, { x: xOf(1.8) + 8, y: yOf(thEnd) + 4, class: `label-compare` }, `Elméleti CAPM`));
+
+      /* Decile points inspired by Black (1993) / 8.5-8.6 */
+      const pts = appState.empiricalRegime === `post1966`
+        ? [
+            { b: 0.48, r: 9.8 }, { b: 0.65, r: 10.2 }, { b: 0.78, r: 10.6 },
+            { b: 0.90, r: 10.5 }, { b: 1.00, r: 11.0 }, { b: 1.12, r: 11.3 },
+            { b: 1.25, r: 11.4 }, { b: 1.40, r: 11.6 }, { b: 1.58, r: 11.2 }
+          ]
+        : [
+            { b: 0.50, r: 8.2 }, { b: 0.65, r: 9.4 }, { b: 0.80, r: 10.5 },
+            { b: 0.95, r: 11.6 }, { b: 1.05, r: 12.2 }, { b: 1.18, r: 13.0 },
+            { b: 1.32, r: 13.8 }, { b: 1.48, r: 14.5 }, { b: 1.65, r: 15.2 }
+          ];
+
+      const empY0 = appState.empiricalRegime === `post1966` ? 9.1 : 5.4;
+      const empY1 = appState.empiricalRegime === `post1966` ? 11.9 : 16.0;
+      svg.appendChild(svgEl(`line`, { x1: xOf(0.2), x2: xOf(1.75), y1: yOf(empY0), y2: yOf(empY1), class: `series-story` }));
+      svg.appendChild(svgEl(`circle`, { cx: xOf(1.75), cy: yOf(empY1), r: `5`, class: `series-story-end` }));
+
+      pts.forEach(function(p) {
+        svg.appendChild(svgEl(`circle`, { cx: xOf(p.b), cy: yOf(p.r), r: `3.5`, fill: `var(--on-surface)` }));
+      });
+
+      const empLabel = appState.empiricalRegime === `post1966` ? `Empirikus (1966–2020)` : `Empirikus (1931–1965)`;
+      svg.appendChild(svgEl(`text`, { x: xOf(1.75) + 8, y: yOf(empY1) + 4, class: `label-story` }, empLabel));
+
+      if (appState.empiricalRegime === `post1966`) {
+        svg.appendChild(svgEl(`text`, { x: xOf(0.45), y: yOf(13.5), class: `label-story` }, `Alacsony β: pozitív α (Buffett-hatás)`));
+        svg.appendChild(svgEl(`text`, { x: xOf(1.38), y: yOf(8.2), 'text-anchor': `middle`, class: `label-context` }, `Magas β: hitelkorlát miatt túlárazott`));
+      } else {
+        svg.appendChild(svgEl(`text`, { x: xOf(0.85), y: yOf(6.2), class: `label-context` }, `Korai korszakban a hozam meredekebben nőtt a bétával`));
+      }
+    }
+
+    /* ---------------- SECTION 5: SEMINAR LAB & MATRIX ---------------- */
+    function loadLabPreset(key) {
+      const p = LAB_PRESETS[key];
+      if (!p) return;
+      appState.labPreset = key;
+      appState.labW1 = p.w1;
+      appState.labRf = p.rf;
+      appState.labMrp = p.mrp;
+
+      const sW1 = document.getElementById(`slider-lab-w1`);
+      const nW1 = document.getElementById(`input-lab-w1`);
+      const sRf = document.getElementById(`slider-lab-rf`);
+      const sMrp = document.getElementById(`slider-lab-mrp`);
+      if (sW1) sW1.value = p.w1;
+      if (nW1) nW1.value = p.w1;
+      if (sRf) sRf.value = p.rf;
+      if (sMrp) sMrp.value = p.mrp;
+
+      const btnMap = { exam: `lab-preset-exam`, df: `lab-preset-df`, ts: `lab-preset-ts`, eff: `lab-preset-eff` };
+      Object.keys(btnMap).forEach(function(k) {
+        const b = document.getElementById(btnMap[k]);
+        if (b) b.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+
+      renderLab();
+      persistState();
+    }
+
+    function syncLabW1FromSlider(val) {
+      const clamped = Math.max(0, Math.min(100, parseFloat(val) || 0));
+      appState.labW1 = clamped;
+      const numEl = document.getElementById(`input-lab-w1`);
+      if (numEl) numEl.value = clamped;
+      renderLab();
+      persistState();
+    }
+
+    function syncLabW1FromNumber(val) {
+      const clamped = Math.max(0, Math.min(100, parseFloat(val) || 0));
+      appState.labW1 = clamped;
+      const sliderEl = document.getElementById(`slider-lab-w1`);
+      if (sliderEl) sliderEl.value = clamped;
+      renderLab();
+      persistState();
+    }
+
+    function updateLabCalculations() {
+      const sRf = document.getElementById(`slider-lab-rf`);
+      const sMrp = document.getElementById(`slider-lab-mrp`);
+      if (sRf) appState.labRf = parseFloat(sRf.value) || 0;
+      if (sMrp) appState.labMrp = parseFloat(sMrp.value) || 0;
+      renderLab();
+      persistState();
+    }
+
+    function renderLab() {
+      const p = LAB_PRESETS[appState.labPreset] || LAB_PRESETS.exam;
+      const w1 = appState.labW1 / 100;
+      const w2 = 1 - w1;
+      const rf = appState.labRf;
+      const mrp = appState.labMrp;
+
+      const lblW1 = document.getElementById(`label-lab-w1`);
+      const rW1 = document.getElementById(`readout-lab-w1`);
+      const rRf = document.getElementById(`readout-lab-rf`);
+      const rMrp = document.getElementById(`readout-lab-mrp`);
+      if (lblW1) lblW1.textContent = `${p.nameA} súlya (w₁)`;
+      if (rW1) rW1.textContent = `${fmtHu(appState.labW1, 0)}% / ${fmtHu(100 - appState.labW1, 0)}%`;
+      if (rRf) rRf.textContent = `${fmtHu(rf, 1)}%`;
+      if (rMrp) rMrp.textContent = `${fmtHu(mrp, 1)}%`;
+
+      /* Covariance matrix table */
+      const thead = document.getElementById(`lab-matrix-head`);
+      const tbody = document.getElementById(`lab-matrix-body`);
+      if (thead && tbody) {
+        thead.innerHTML = `<tr><th>Eszköz</th><th class="num">${p.shortA}</th><th class="num">${p.shortB}</th><th class="num">Piac (M)</th></tr>`;
+        tbody.innerHTML = `
+          <tr><td><strong>${p.shortA}</strong></td><td class="num">${fmtHu(p.varA, 5)}</td><td class="num">${fmtHu(p.covAB, 5)}</td><td class="num">${fmtHu(p.covAM, 5)}</td></tr>
+          <tr><td><strong>${p.shortB}</strong></td><td class="num">${fmtHu(p.covAB, 5)}</td><td class="num">${fmtHu(p.varB, 5)}</td><td class="num">${fmtHu(p.covBM, 5)}</td></tr>
+          <tr><td><strong>Piac</strong></td><td class="num">${fmtHu(p.covAM, 5)}</td><td class="num">${fmtHu(p.covBM, 5)}</td><td class="num">${fmtHu(p.varM, 5)}</td></tr>
+        `;
+      }
+
+      /* Calculations */
+      const sdA = Math.sqrt(p.varA);
+      const sdB = Math.sqrt(p.varB);
+      const sdM = Math.sqrt(p.varM);
+
+      const betaA = p.covAM / p.varM;
+      const betaB = p.covBM / p.varM;
+      const betaP = w1 * betaA + w2 * betaB;
+
+      const varP = w1 * w1 * p.varA + w2 * w2 * p.varB + 2 * w1 * w2 * p.covAB;
+      const sdP = Math.sqrt(Math.max(0, varP));
+
+      const varMkt = p.varM * betaP * betaP;
+      const sdMkt = Math.sqrt(varMkt);
+      const varUni = Math.max(0, varP - varMkt);
+      const sdUni = Math.sqrt(varUni);
+
+      const retA = rf + betaA * mrp;
+      const retB = rf + betaB * mrp;
+      const retP = rf + betaP * mrp;
+
+      const mktShare = varP > 1e-9 ? (varMkt / varP) * 100 : 100;
+      const uniShare = 100 - mktShare;
+
+      const barM = document.getElementById(`lab-bar-market`);
+      const barU = document.getElementById(`lab-bar-unique`);
+      const lblM = document.getElementById(`lab-decomp-mkt-lbl`);
+      const lblU = document.getElementById(`lab-decomp-uni-lbl`);
+      if (barM) barM.style.width = `${mktShare.toFixed(1)}%`;
+      if (barU) barU.style.width = `${uniShare.toFixed(1)}%`;
+      if (lblM) lblM.textContent = `Piaci variancia: ${fmtHu(mktShare, 1)}% (${fmtHu(varMkt, 6)})`;
+      if (lblU) lblU.textContent = `Egyedi variancia: ${fmtHu(uniShare, 1)}% (${fmtHu(varUni, 6)})`;
+
+      const isEfficient = varUni < 1e-7;
+      const elKicker = document.getElementById(`lab-efficiency-kicker`);
+      const elTitle = document.getElementById(`lab-efficiency-title`);
+      const elDesc = document.getElementById(`lab-efficiency-desc`);
+      if (elKicker) {
+        elKicker.textContent = isEfficient ? `Hatékony (jól diverzifikált)` : `Nem hatékony (maradt egyedi kockázat)`;
+        elKicker.style.color = isEfficient ? `var(--positive)` : `var(--tertiary)`;
+      }
+      if (elTitle) elTitle.textContent = isEfficient ? `Hatékony portfólió (σ_egyedi = 0)` : `Nem hatékony portfólió`;
+      if (elDesc) {
+        elDesc.textContent = isEfficient
+          ? `A teljes szórás (${fmtHu(sdP * 100, 2)}%) pontosan megegyezik a piaci szórással (${fmtHu(sdMkt * 100, 2)}%), így nincs felesleges egyedi kockázat.`
+          : `Mivel a teljes szórás (${fmtHu(sdP * 100, 2)}%) nagyobb a pusztán piaci szórástól (${fmtHu(sdMkt * 100, 2)}%), a portfólió nincs jól diverzifikálva.`;
+      }
+
+      const stBeta = document.getElementById(`lab-stat-beta`);
+      const stBetaN = document.getElementById(`lab-stat-beta-note`);
+      const stSd = document.getElementById(`lab-stat-sd`);
+      const stUni = document.getElementById(`lab-stat-uni-sd`);
+      const stRet = document.getElementById(`lab-stat-ret`);
+      const stRetEq = document.getElementById(`lab-stat-ret-eq`);
+
+      if (stBeta) stBeta.textContent = fmtHu(betaP, 3);
+      if (stBetaN) stBetaN.textContent = `1%-pont piac → +${fmtHu(betaP, 2)}%-pont`;
+      if (stSd) stSd.textContent = `${fmtHu(sdP * 100, 2)}%`;
+      if (stUni) stUni.textContent = `Egyedi szórás: ${fmtHu(sdUni * 100, 2)}%`;
+      if (stRet) stRet.textContent = `${fmtHu(retP, 2)}%`;
+      if (stRetEq) stRetEq.textContent = `${fmtHu(rf, 1)}% + ${fmtHu(betaP, 3)} × ${fmtHu(mrp, 1)}%`;
+
+      /* Step-by-step derivation */
+      const list = document.getElementById(`lab-derivation-list`);
+      if (list) {
+        list.innerHTML = `
+          <li><span class="step-key">1. Egyedi szórások</span><span class="step-val">σ_${p.shortA} = √${fmtHu(p.varA, 5)} = ${fmtHu(sdA * 100, 2)}% · σ_${p.shortB} = ${fmtHu(sdB * 100, 2)}% · σ_M = ${fmtHu(sdM * 100, 2)}%</span></li>
+          <li><span class="step-key">2. Egyedi béták</span><span class="step-val">β_${p.shortA} = ${fmtHu(p.covAM, 5)} / ${fmtHu(p.varM, 5)} = ${fmtHu(betaA, 2)} · β_${p.shortB} = ${fmtHu(p.covBM, 5)} / ${fmtHu(p.varM, 5)} = ${fmtHu(betaB, 2)}</span></li>
+          <li><span class="step-key">3. Portfólió bétája</span><span class="step-val">β_P = ${fmtHu(w1, 2)} · ${fmtHu(betaA, 2)} + ${fmtHu(w2, 2)} · ${fmtHu(betaB, 2)} = ${fmtHu(betaP, 3)}</span></li>
+          <li><span class="step-key">4. Teljes variancia és szórás</span><span class="step-val">σ_P² = ${fmtHu(varP, 6)} → σ_P = ${fmtHu(sdP * 100, 2)}%</span></li>
+          <li><span class="step-key">5. CAPM hozamok</span><span class="step-val">r_${p.shortA} = ${fmtHu(retA, 2)}% · r_${p.shortB} = ${fmtHu(retB, 2)}% · r_P = ${fmtHu(retP, 2)}%</span></li>
+          <li><span class="step-key">6. Piaci vs. egyedi szórás</span><span class="step-val">σ_piaci = ${fmtHu(betaP, 3)} × ${fmtHu(sdM * 100, 2)}% = ${fmtHu(sdMkt * 100, 2)}% · σ_egyedi = ${fmtHu(sdUni * 100, 2)}%</span></li>
+        `;
+      }
+    }
+
+    /* ---------------- QUIZ ---------------- */
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Kattintson újra a nullázáshoz`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Kvíz nullázása`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const prog = document.getElementById(`quiz-progress-text`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      let answered = 0;
+      let correctCount = 0;
+
+      QUIZ_DATA.forEach(function(q) {
+        const chosen = appState.quizAnswers[q.id];
+        if (chosen !== undefined) {
+          answered += 1;
+          if (chosen === q.correct) correctCount += 1;
+        }
+
+        const item = document.createElement(`div`);
+        item.className = `quiz-item`;
+
+        const qEl = document.createElement(`p`);
+        qEl.className = `quiz-question`;
+        qEl.textContent = q.question;
+        item.appendChild(qEl);
+
+        const optsWrap = document.createElement(`div`);
+        optsWrap.className = `quiz-options`;
+        q.options.forEach(function(optText, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt`;
+          if (chosen !== undefined) {
+            if (idx === q.correct) btn.className += ` is-correct`;
+            else if (idx === chosen) btn.className += ` is-wrong`;
+          }
+          btn.textContent = optText;
+          btn.onclick = function() { answerQuiz(q.id, idx); };
+          optsWrap.appendChild(btn);
+        });
+        item.appendChild(optsWrap);
+
+        if (chosen !== undefined) {
+          const fb = document.createElement(`div`);
+          const isOk = chosen === q.correct;
+          fb.className = `quiz-feedback ${isOk ? `ok` : `err`}`;
+          fb.textContent = `${isOk ? `Helyes válasz. ` : `Nem egészen. `}${q.explanation}`;
+          item.appendChild(fb);
+        }
+
+        container.appendChild(item);
+      });
+
+      if (prog) {
+        prog.textContent = `${answered} / ${QUIZ_DATA.length} kérdés megválaszolva (${correctCount} helyes) · A válaszok mentésre kerülnek`;
+      }
+    }
+
+    async function initApp() {
+      initCompanySelect();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            Object.assign(appState, saved);
+          }
+        } catch (e) {}
+      }
+
+      const sSmlRf = document.getElementById(`slider-sml-rf`);
+      const sSmlMrp = document.getElementById(`slider-sml-mrp`);
+      const sSmlBeta = document.getElementById(`slider-sml-beta`);
+      const sSmlObs = document.getElementById(`slider-sml-obs`);
+      if (sSmlRf) sSmlRf.value = appState.smlRf;
+      if (sSmlMrp) sSmlMrp.value = appState.smlMrp;
+      if (sSmlBeta) sSmlBeta.value = appState.smlBeta;
+      if (sSmlObs) sSmlObs.value = appState.smlObs;
+
+      const sLabW1 = document.getElementById(`slider-lab-w1`);
+      const nLabW1 = document.getElementById(`input-lab-w1`);
+      const sLabRf = document.getElementById(`slider-lab-rf`);
+      const sLabMrp = document.getElementById(`slider-lab-mrp`);
+      if (sLabW1) sLabW1.value = appState.labW1;
+      if (nLabW1) nLabW1.value = appState.labW1;
+      if (sLabRf) sLabRf.value = appState.labRf;
+      if (sLabMrp) sLabMrp.value = appState.labMrp;
+
+      updateSmlPresetButtons(appState.smlPreset);
+      const labBtnMap = { exam: `lab-preset-exam`, df: `lab-preset-df`, ts: `lab-preset-ts`, eff: `lab-preset-eff` };
+      Object.keys(labBtnMap).forEach(function(k) {
+        const b = document.getElementById(labBtnMap[k]);
+        if (b) b.setAttribute(`aria-pressed`, k === appState.labPreset ? `true` : `false`);
+      });
+
+      const bPost = document.getElementById(`regime-post1966`);
+      const bPre = document.getElementById(`regime-pre1966`);
+      if (bPost) bPost.setAttribute(`aria-pressed`, appState.empiricalRegime === `post1966` ? `true` : `false`);
+      if (bPre) bPre.setAttribute(`aria-pressed`, appState.empiricalRegime === `pre1966` ? `true` : `false`);
+
+      renderDiversification();
+      renderBetaSection();
+      renderSmlChart();
+      renderEmpiricalChart();
+      renderLab();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
